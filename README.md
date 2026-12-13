@@ -60,7 +60,7 @@ Patient object:
 
 ## Deployment
 
-It is a static site and runs on any static host. The repository includes workflows for GitHub Pages and Azure Static Web Apps in `.github/workflows`.
+It is a static site and runs on any static host. The repository includes a GitHub Pages workflow in `.github/workflows`.
 
 ## Privacy
 

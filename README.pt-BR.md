@@ -60,7 +60,7 @@ Objeto do paciente:
 
 ## Publicação
 
-É um site estático e roda em qualquer hospedagem estática. O repositório já traz workflows para GitHub Pages e Azure Static Web Apps em `.github/workflows`.
+É um site estático e roda em qualquer hospedagem estática. O repositório já traz o workflow do GitHub Pages em `.github/workflows`.
 
 ## Privacidade
 
