@@ -600,3 +600,11 @@ form {
         border: 1px solid var(--border);
     }
 }
+
+/* Nota de referência abaixo do resultado das calculadoras */
+.calc-note {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.8em;
+    opacity: 0.75;
+}

@@ -2,12 +2,13 @@
 
 // ─── SOFA ───────────────────────────────────────────────────────────────────
 
+// Mortalidade pelo maior SOFA da internação (Vincent 1998; Ferreira 2001)
 const SOFA_MORTALITY = [
-  { max: 1,  label: '< 10%',   color: 'success' },
-  { max: 5,  label: '15–20%',  color: 'success' },
-  { max: 9,  label: '40–50%',  color: 'warning' },
-  { max: 12, label: '50–60%',  color: 'warning' },
-  { max: 14, label: '> 80%',   color: 'danger'  },
+  { max: 6,  label: '< 10%',   color: 'success' },
+  { max: 9,  label: '15–20%',  color: 'success' },
+  { max: 12, label: '40–50%',  color: 'warning' },
+  { max: 14, label: '50–60%',  color: 'warning' },
+  { max: 15, label: '> 80%',   color: 'danger'  },
   { max: 24, label: '> 90%',   color: 'danger'  },
 ];
 
@@ -116,18 +117,21 @@ function calcSOFA() {
   const mort = SOFA_MORTALITY.find(m => total <= m.max) || SOFA_MORTALITY[SOFA_MORTALITY.length - 1];
   const detail = document.getElementById('sofa-detail');
   detail.innerHTML = `
-    <span class="badge badge-${mort.color}">Mortalidade estimada: ${mort.label}</span>`;
+    <span class="badge badge-${mort.color}">Mortalidade estimada: ${mort.label}</span>
+    <small class="calc-note">Faixas para o maior SOFA da internação (Vincent 1998; Ferreira 2001).</small>`;
 }
 
 // ─── COCKROFT-GAULT ──────────────────────────────────────────────────────────
 
-const CKD_STAGES = [
-  { min: 90,  label: 'G1 – Normal ou aumentada',       color: 'success' },
-  { min: 60,  label: 'G2 – Levemente reduzida',         color: 'success' },
-  { min: 45,  label: 'G3a – Leve a moderadamente reduzida', color: 'warning' },
-  { min: 30,  label: 'G3b – Moderada a gravemente reduzida', color: 'warning' },
-  { min: 15,  label: 'G4 – Gravemente reduzida',        color: 'danger'  },
-  { min: 0,   label: 'G5 – Falência renal',             color: 'danger'  },
+// Faixas de ClCr para ajuste de dose. Não estadiam DRC: o KDIGO 2012
+// classifica a DRC pela TFG estimada, com alteração mantida por mais de 3 meses.
+const CLCR_BANDS = [
+  { min: 90,  label: 'Normal ou aumentado (≥ 90)',               color: 'success' },
+  { min: 60,  label: 'Levemente reduzido (60–89)',               color: 'success' },
+  { min: 45,  label: 'Leve a moderadamente reduzido (45–59)',    color: 'warning' },
+  { min: 30,  label: 'Moderada a gravemente reduzido (30–44)',   color: 'warning' },
+  { min: 15,  label: 'Gravemente reduzido (15–29)',              color: 'danger'  },
+  { min: 0,   label: 'Muito reduzido (< 15)',                    color: 'danger'  },
 ];
 
 function buildCG() {
@@ -189,9 +193,10 @@ function calcCG() {
 
   document.getElementById('cg-total').textContent = clcr.toFixed(1);
 
-  const stage = CKD_STAGES.find(s => clcr >= s.min) || CKD_STAGES[CKD_STAGES.length - 1];
+  const band = CLCR_BANDS.find(b => clcr >= b.min) || CLCR_BANDS[CLCR_BANDS.length - 1];
   document.getElementById('cg-detail').innerHTML =
-    `<span class="badge badge-${stage.color}">DRC ${stage.label}</span>`;
+    `<span class="badge badge-${band.color}">ClCr ${band.label}</span>
+    <small class="calc-note">Para ajuste de dose. Não estadia DRC: o KDIGO 2012 usa a TFG estimada, com alteração mantida por mais de 3 meses.</small>`;
 }
 
 // ─── GLASGOW ─────────────────────────────────────────────────────────────────
